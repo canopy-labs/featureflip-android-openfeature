@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.1.4 — 2026-12-16
+
+### Changed
+
+- Requires the Featureflip Android SDK 3.5.6 or later. 3.5.6 publishes okhttp as a compile-scope dependency, because `FeatureflipClient.get` takes an okhttp `Call.Factory`. Apps that build the client for the provider with `FeatureflipClient.get` no longer need okhttp on their own compile classpath to avoid a Kotlin 2.5 warning, which fails builds that treat warnings as errors.
+
 ## 0.1.3 — 2026-11-24
 
 ### Security

@@ -1,5 +1,5 @@
 plugins {
-    kotlin("jvm") version "2.4.21"
+    kotlin("jvm") version "2.5.0"
     `java-library`
     `maven-publish`
     signing
@@ -7,7 +7,7 @@ plugins {
 }
 
 group = "io.featureflip"
-version = "0.1.3"
+version = "0.1.4"
 
 java {
     toolchain {
@@ -29,7 +29,7 @@ dependencies {
     // 0.9.0 is the floor because `getLongEvaluation` and `Value.Long` first exist in
     // 0.9.0. The 0.6.2-0.8.0 `FeatureProvider` lacks them.
     api("dev.openfeature:kotlin-sdk:0.9.0")
-    api("io.featureflip:featureflip-android:3.5.5")
+    api("io.featureflip:featureflip-android:3.5.6")
     // kotlin-sdk 0.9.0 publishes `kotlinx-coroutines-core` as runtime-only in its
     // `jvmApiElements` variant. The provider's public `observe(): Flow` needs it at
     // compile time, hence its own `api` line.
@@ -52,7 +52,7 @@ tasks.test {
 // The provider reports its version in the wrapper token. publish workflows sed the
 // `version` above from the release tag, so generating PROVIDER_VERSION from it keeps
 // the two in step instead of duplicating it in source, where it would drift (#2141).
-val generateProviderVersion by tasks.registering {
+val generateProviderVersion = tasks.register("generateProviderVersion") {
     val providerVersion = project.version.toString()
     val outDir = layout.buildDirectory.dir("generated/providerVersion")
     inputs.property("version", providerVersion)
